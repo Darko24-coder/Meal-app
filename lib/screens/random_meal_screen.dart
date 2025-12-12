@@ -4,6 +4,8 @@ import '../models/meal_detail.dart';
 import 'meal_detail_screen.dart';
 
 class RandomMealScreen extends StatefulWidget {
+  const RandomMealScreen({super.key});
+
   @override
   _RandomMealScreenState createState() => _RandomMealScreenState();
 }

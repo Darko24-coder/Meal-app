@@ -2,8 +2,14 @@ class Meal {
   final String id;
   final String name;
   final String thumb;
+  bool isFavorite = false;
 
-  Meal({required this.id, required this.name, required this.thumb});
+  Meal({
+    required this.id,
+    required this.name,
+    required this.thumb,
+    this.isFavorite = false,
+  });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
     return Meal(

@@ -6,7 +6,7 @@ import 'meal_detail_screen.dart';
 
 class CategoryMealsScreen extends StatefulWidget {
   final String category;
-  CategoryMealsScreen({required this.category});
+  const CategoryMealsScreen({super.key, required this.category});
 
   @override
   _CategoryMealsScreenState createState() => _CategoryMealsScreenState();

@@ -4,8 +4,11 @@ import '../models/category.dart';
 import '../widgets/category_card.dart';
 import 'category_meals_screen.dart';
 import 'random_meal_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
+
   @override
   _HomeScreenState createState() => _HomeScreenState();
 }
@@ -29,7 +32,8 @@ class _HomeScreenState extends State<HomeScreen> {
       categories = await api.fetchCategories();
       filtered = categories;
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error loading categories')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error loading categories')));
     } finally {
       setState(() { loading = false; });
     }
@@ -40,7 +44,9 @@ class _HomeScreenState extends State<HomeScreen> {
       setState(() => filtered = categories);
     } else {
       setState(() {
-        filtered = categories.where((c) => c.name.toLowerCase().contains(q.toLowerCase())).toList();
+        filtered = categories
+            .where((c) => c.name.toLowerCase().contains(q.toLowerCase()))
+            .toList();
       });
     }
   }
@@ -51,13 +57,29 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text('Categories'),
         actions: [
+          // 🔹 Копче за Favorites
+          IconButton(
+            icon: Icon(Icons.favorite),
+            tooltip: 'Favorites',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => FavoritesScreen()),
+              );
+            },
+          ),
+
+          // 🔹 Копче за Random meal
           IconButton(
             icon: Icon(Icons.shuffle),
             tooltip: 'Random meal',
             onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (_) => RandomMealScreen()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => RandomMealScreen()),
+              );
             },
-          )
+          ),
         ],
         bottom: PreferredSize(
           preferredSize: Size.fromHeight(56),
@@ -69,7 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
               decoration: InputDecoration(
                 hintText: 'Search categories...',
                 prefixIcon: Icon(Icons.search),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8)),
                 filled: true,
                 fillColor: Colors.white,
               ),
@@ -89,9 +112,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   return CategoryCard(
                     category: c,
                     onTap: () {
-                      Navigator.push(context, MaterialPageRoute(
-                        builder: (_) => CategoryMealsScreen(category: c.name),
-                      ));
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) =>
+                              CategoryMealsScreen(category: c.name),
+                        ),
+                      );
                     },
                   );
                 },
